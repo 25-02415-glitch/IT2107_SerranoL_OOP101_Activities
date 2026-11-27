@@ -458,10 +458,13 @@ public class QuizApp extends JFrame {
         return p;
     }
 
+<<<<<<< HEAD
     // ---------- Login ----------
     // Step 1: enter username + password. Step 2: validate. Step 3: identify the role.
     // Step 4: show a welcome screen, then open the main menu for that role.
     // First screen: choose Student / Instructor, or sign up
+=======
+>>>>>>> 32bee81bf35cadce0508191081e1134f28a6f6f9
     private void showLogin() {
         BgPanel bg = new BgPanel();
         bg.setLayout(new GridBagLayout());
@@ -520,6 +523,7 @@ public class QuizApp extends JFrame {
         setScreen(bg);
     }
 
+<<<<<<< HEAD
     // Adds one row to the register form with its natural height (so typed text is never cut off)
     private static void addFormRow(JPanel p, JComponent c, int[] row, int topGap) {
         GridBagConstraints g = new GridBagConstraints();
@@ -531,6 +535,8 @@ public class QuizApp extends JFrame {
         p.add(c, g);
     }
 
+=======
+>>>>>>> 32bee81bf35cadce0508191081e1134f28a6f6f9
     private void showRegister() {
         BgPanel bg = new BgPanel();
         bg.setLayout(new GridBagLayout());
@@ -1367,7 +1373,7 @@ public class QuizApp extends JFrame {
                 feedback.setText("Correct! Nice one!");
                 feedback.setForeground(new Color(0x2E8B57));
             } else {
-                feedback.setText("Not quite. The answer is: " + q.getCorrectAnswerText());
+                feedback.setText("Not quite");
                 feedback.setForeground(new Color(0xD6406A));
             }
             next.setEnabled(true);
