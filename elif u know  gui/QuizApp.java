@@ -17,35 +17,39 @@ import javax.swing.border.LineBorder;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 
+// Pastel GUI for Elif U Know (Swing). Uses the same classes as the console version.
 public class QuizApp extends JFrame {
 
-    static final Color BG = new Color(0xFFF7FB);
-    static final Color INK = new Color(0x4B4560);
-    static final Color SOFT = new Color(0x8B84A0);
-    static final Color PINK = new Color(0xFFC8DD);
+    // ---------- Pastel theme ----------
+    static final Color BG    = new Color(0xFFF7FB);
+    static final Color INK   = new Color(0x4B4560);
+    static final Color SOFT  = new Color(0x8B84A0);
+    static final Color PINK  = new Color(0xFFC8DD);
     static final Color PEACH = new Color(0xFFD6A5);
     static final Color LEMON = new Color(0xFDFFB6);
-    static final Color MINT = new Color(0xCAFFBF);
-    static final Color AQUA = new Color(0x9BF6FF);
-    static final Color SKY = new Color(0xA0C4FF);
-    static final Color LAV = new Color(0xBDB2FF);
-    static final Color GOOD = new Color(0x8FE3AE);
-    static final Color BAD = new Color(0xFF9DB5);
-    static final Color[] NAV_COLORS = { PINK, PEACH, MINT, AQUA, LAV };
-    static final Color[] BADGE_COLORS = { PINK, AQUA, LAV, PEACH, MINT, SKY };
+    static final Color MINT  = new Color(0xCAFFBF);
+    static final Color AQUA  = new Color(0x9BF6FF);
+    static final Color SKY   = new Color(0xA0C4FF);
+    static final Color LAV   = new Color(0xBDB2FF);
+    static final Color GOOD  = new Color(0x8FE3AE);
+    static final Color BAD   = new Color(0xFF9DB5);
+    static final Color[] NAV_COLORS   = {PINK, PEACH, MINT, AQUA, LAV};
+    static final Color[] BADGE_COLORS = {PINK, AQUA, LAV, PEACH, MINT, SKY};
 
+    // Change this number to make ALL text bigger or smaller (1.0 = original, 1.25 = bigger, 1.5 = biggest)
     static final double FONT_SCALE = 1.25;
 
     static Font font(int style, int size) {
         return new Font("SansSerif", style, (int) Math.round(size * FONT_SCALE));
     }
 
+    // Makes dialogs, combo boxes, spinners, radio buttons, etc. use the same bigger size
     static void applyDefaultFonts() {
         javax.swing.plaf.FontUIResource body = new javax.swing.plaf.FontUIResource(font(Font.PLAIN, 14));
         javax.swing.plaf.FontUIResource bold = new javax.swing.plaf.FontUIResource(font(Font.BOLD, 14));
-        for (String key : new String[] { "OptionPane.messageFont", "ComboBox.font", "Spinner.font",
+        for (String key : new String[]{"OptionPane.messageFont", "ComboBox.font", "Spinner.font",
                 "RadioButton.font", "TextField.font", "PasswordField.font", "ToolTip.font",
-                "TextArea.font", "Label.font" }) {
+                "TextArea.font", "Label.font"}) {
             UIManager.put(key, body);
         }
         UIManager.put("OptionPane.buttonFont", bold);
@@ -65,6 +69,7 @@ public class QuizApp extends JFrame {
         return r.getTotalItems() > 0 && r.getScore() == r.getTotalItems();
     }
 
+    // ---------- Reusable pastel components ----------
     static class RoundButton extends JButton {
         private Color base;
 
@@ -120,6 +125,7 @@ public class QuizApp extends JFrame {
         protected void paintComponent(Graphics g) {
             Graphics2D g2 = (Graphics2D) g.create();
             g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+            g2.setColor(new Color(0xBDB2FF).brighter());
             g2.setColor(new Color(189, 178, 255, 60));
             g2.fill(new RoundRectangle2D.Double(0, 4, getWidth(), getHeight() - 4, 30, 30));
             g2.setColor(fill);
@@ -129,6 +135,7 @@ public class QuizApp extends JFrame {
         }
     }
 
+    // Background with soft floating pastel bubbles
     static class BgPanel extends JPanel {
         BgPanel() {
             setOpaque(true);
@@ -140,20 +147,20 @@ public class QuizApp extends JFrame {
             super.paintComponent(g);
             Graphics2D g2 = (Graphics2D) g.create();
             g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-            double[][] spots = { { 0.06, 0.10, 90 }, { 0.94, 0.16, 70 }, { 0.88, 0.88, 120 },
-                    { 0.08, 0.90, 80 }, { 0.52, 0.04, 40 }, { 0.70, 0.55, 30 } };
-            Color[] cols = { PINK, LAV, MINT, LEMON, AQUA, PEACH };
+            double[][] spots = {{0.06, 0.10, 90}, {0.94, 0.16, 70}, {0.88, 0.88, 120},
+                    {0.08, 0.90, 80}, {0.52, 0.04, 40}, {0.70, 0.55, 30}};
+            Color[] cols = {PINK, LAV, MINT, LEMON, AQUA, PEACH};
             for (int i = 0; i < spots.length; i++) {
                 Color c = cols[i];
                 g2.setColor(new Color(c.getRed(), c.getGreen(), c.getBlue(), 110));
                 double r = spots[i][2];
-                g2.fill(new Ellipse2D.Double(getWidth() * spots[i][0] - r, getHeight() * spots[i][1] - r, r * 2,
-                        r * 2));
+                g2.fill(new Ellipse2D.Double(getWidth() * spots[i][0] - r, getHeight() * spots[i][1] - r, r * 2, r * 2));
             }
             g2.dispose();
         }
     }
 
+    // Thin rounded progress / bar
     static class Bar extends JComponent {
         private double value;
         private final Color color;
@@ -185,6 +192,7 @@ public class QuizApp extends JFrame {
         }
     }
 
+    // The badge: ribbon + medal with a star (earned) or a "?" (locked)
     static class BadgeIcon extends JComponent {
         private final boolean earned;
         private final Color color;
@@ -263,15 +271,16 @@ public class QuizApp extends JFrame {
         }
     }
 
+    // ---------- App state ----------
     private final ArrayList<User> users;
     private final ArrayList<Quiz> quizzes;
     private final DataSave data;
-    private final ArrayList<Quiz> createdQuizzes = new ArrayList<>();
-    private JPanel content;
-    private javax.swing.Timer quizTimer;
+    private final ArrayList<Quiz> createdQuizzes = new ArrayList<>();   // quizzes made by the instructor
+    private JPanel content;                 // right side of the main screen
+    private javax.swing.Timer quizTimer;    // running quiz countdown (if any)
     private int loginAttempts = 0;
-    private final Map<String, BufferedImage> avatars = new HashMap<>();
-    private JComponent sideAvatar;
+    private final Map<String, BufferedImage> avatars = new HashMap<>();   // userId -> profile picture
+    private JComponent sideAvatar;                                         // avatar shown in the sidebar
 
     public QuizApp(ArrayList<User> users, ArrayList<Quiz> quizzes, DataSave data) {
         super("Elif U Know - Python Quiz Adventure");
@@ -287,9 +296,9 @@ public class QuizApp extends JFrame {
         showLogin();
     }
 
+    // Window / taskbar icon: the pink star badge, drawn in code (no image file needed)
     private static java.awt.image.BufferedImage makeIcon(int px) {
-        java.awt.image.BufferedImage img = new java.awt.image.BufferedImage(px, px,
-                java.awt.image.BufferedImage.TYPE_INT_ARGB);
+        java.awt.image.BufferedImage img = new java.awt.image.BufferedImage(px, px, java.awt.image.BufferedImage.TYPE_INT_ARGB);
         BadgeIcon badge = new BadgeIcon(true, PINK, (int) (px / 1.15));
         badge.setSize(px, px);
         Graphics2D g = img.createGraphics();
@@ -322,6 +331,7 @@ public class QuizApp extends JFrame {
         }
     }
 
+    // ---------- Small UI helpers ----------
     static JLabel label(String text, int style, int size, Color color) {
         JLabel l = new JLabel(text);
         l.setFont(font(style, size));
@@ -377,6 +387,7 @@ public class QuizApp extends JFrame {
         }
     }
 
+    // A page = big title + scrollable body
     private JPanel page(String title, String subtitle, JComponent body) {
         JPanel p = new JPanel(new BorderLayout(0, 12));
         p.setOpaque(false);
@@ -417,8 +428,7 @@ public class QuizApp extends JFrame {
         t.setSelectionForeground(INK);
         t.setDefaultRenderer(Object.class, new DefaultTableCellRenderer() {
             @Override
-            public Component getTableCellRendererComponent(JTable tb, Object v, boolean sel, boolean foc, int r,
-                    int c) {
+            public Component getTableCellRendererComponent(JTable tb, Object v, boolean sel, boolean foc, int r, int c) {
                 super.getTableCellRendererComponent(tb, v, sel, foc, r, c);
                 setBorder(new EmptyBorder(0, 10, 0, 10));
                 if (!sel) {
@@ -430,8 +440,7 @@ public class QuizApp extends JFrame {
         });
         t.getTableHeader().setDefaultRenderer(new DefaultTableCellRenderer() {
             @Override
-            public Component getTableCellRendererComponent(JTable tb, Object v, boolean sel, boolean foc, int r,
-                    int c) {
+            public Component getTableCellRendererComponent(JTable tb, Object v, boolean sel, boolean foc, int r, int c) {
                 super.getTableCellRendererComponent(tb, v, sel, foc, r, c);
                 setOpaque(true);
                 setBackground(LAV);
@@ -449,7 +458,10 @@ public class QuizApp extends JFrame {
         return p;
     }
 
-    // UPDATED showLogin() with the "Sign Up / Register" button[cite: 6]
+    // ---------- Login ----------
+    // Step 1: enter username + password. Step 2: validate. Step 3: identify the role.
+    // Step 4: show a welcome screen, then open the main menu for that role.
+    // First screen: choose Student / Instructor, or sign up
     private void showLogin() {
         BgPanel bg = new BgPanel();
         bg.setLayout(new GridBagLayout());
@@ -457,7 +469,7 @@ public class QuizApp extends JFrame {
         Card card = new Card(Color.WHITE);
         card.setBorder(new EmptyBorder(26, 34, 26, 34));
         card.setLayout(new BorderLayout(0, 18));
-        card.setPreferredSize(new Dimension(460, 620)); // Adjusted height for extra button[cite: 6]
+        card.setPreferredSize(new Dimension(460, 620));
 
         JPanel header = new JPanel();
         header.setOpaque(false);
@@ -479,16 +491,16 @@ public class QuizApp extends JFrame {
 
         RoundButton studentBtn = new RoundButton("I am a Student", MINT);
         RoundButton instructorBtn = new RoundButton("I am an Instructor", LAV);
-        RoundButton registerBtn = new RoundButton("Sign Up / Register", SKY); // NEW BUTTON[cite: 6]
+        RoundButton registerBtn = new RoundButton("Sign Up / Register", SKY);
         RoundButton exitBtn = new RoundButton("Exit", LEMON);
 
         studentBtn.setFont(font(Font.BOLD, 17));
         instructorBtn.setFont(font(Font.BOLD, 17));
-        registerBtn.setFont(font(Font.BOLD, 17)); // NEW BUTTON FONT[cite: 6]
+        registerBtn.setFont(font(Font.BOLD, 17));
 
         studentBtn.addActionListener(e -> showLogin("Student"));
         instructorBtn.addActionListener(e -> showLogin("Instructor"));
-        registerBtn.addActionListener(e -> showRegister()); // OPENS SIGN UP SCREEN[cite: 6]
+        registerBtn.addActionListener(e -> showRegister());
         exitBtn.addActionListener(e -> {
             JOptionPane.showMessageDialog(this, "Thank you for using Elif U Know!");
             System.exit(0);
@@ -499,7 +511,7 @@ public class QuizApp extends JFrame {
         choices.add(who);
         choices.add(studentBtn);
         choices.add(instructorBtn);
-        choices.add(registerBtn); // ADDED TO PANEL[cite: 6]
+        choices.add(registerBtn);
         choices.add(exitBtn);
 
         card.add(header, BorderLayout.NORTH);
@@ -508,27 +520,37 @@ public class QuizApp extends JFrame {
         setScreen(bg);
     }
 
-    // NEW showRegister() method for account registration[cite: 6]
+    // Adds one row to the register form with its natural height (so typed text is never cut off)
+    private static void addFormRow(JPanel p, JComponent c, int[] row, int topGap) {
+        GridBagConstraints g = new GridBagConstraints();
+        g.gridx = 0;
+        g.gridy = row[0]++;
+        g.weightx = 1;
+        g.fill = GridBagConstraints.HORIZONTAL;
+        g.insets = new Insets(topGap, 0, 0, 0);
+        p.add(c, g);
+    }
+
     private void showRegister() {
         BgPanel bg = new BgPanel();
         bg.setLayout(new GridBagLayout());
 
         Card card = new Card(Color.WHITE);
-        card.setBorder(new EmptyBorder(26, 34, 26, 34));
+        card.setBorder(new EmptyBorder(22, 34, 22, 34));
         card.setLayout(new BorderLayout(0, 10));
-        card.setPreferredSize(new Dimension(460, 680));
+        card.setPreferredSize(new Dimension(480, Math.min(740, getHeight() - 60)));
 
         JPanel header = new JPanel();
         header.setOpaque(false);
         header.setLayout(new BoxLayout(header, BoxLayout.Y_AXIS));
-        BadgeIcon logo = new BadgeIcon(true, PINK, 64);
+        BadgeIcon logo = new BadgeIcon(true, PINK, 44);
         logo.setAlignmentX(Component.CENTER_ALIGNMENT);
-        JLabel title = label("Elif U Know", Font.BOLD, 34);
+        JLabel title = label("Elif U Know", Font.BOLD, 30);
         title.setAlignmentX(Component.CENTER_ALIGNMENT);
         JLabel sub = label("Create New Account", Font.BOLD, 16, SOFT);
         sub.setAlignmentX(Component.CENTER_ALIGNMENT);
         header.add(logo);
-        header.add(Box.createVerticalStrut(6));
+        header.add(Box.createVerticalStrut(4));
         header.add(title);
         header.add(Box.createVerticalStrut(2));
         header.add(sub);
@@ -546,21 +568,23 @@ public class QuizApp extends JFrame {
         JLabel error = label(" ", Font.PLAIN, 13, new Color(0xD6406A));
         error.setHorizontalAlignment(SwingConstants.CENTER);
 
-        JPanel form = new JPanel(new GridLayout(0, 1, 0, 4));
+        // Rows use their natural height, so the typed text is fully visible
+        JPanel form = new JPanel(new GridBagLayout());
         form.setOpaque(false);
-        form.add(label("Role", Font.BOLD, 13, SOFT));
-        form.add(roleCombo);
-        form.add(label("Full Name", Font.BOLD, 13, SOFT));
-        form.add(nameField);
-        form.add(label("Username", Font.BOLD, 13, SOFT));
-        form.add(userField);
-        form.add(label("Password", Font.BOLD, 13, SOFT));
-        form.add(passField);
-        form.add(extra1Label);
-        form.add(extra1Field);
-        form.add(extra2Label);
-        form.add(extra2Field);
-        form.add(error);
+        int[] row = { 0 };
+        addFormRow(form, label("Role", Font.BOLD, 13, SOFT), row, 0);
+        addFormRow(form, roleCombo, row, 2);
+        addFormRow(form, label("Full Name", Font.BOLD, 13, SOFT), row, 8);
+        addFormRow(form, nameField, row, 2);
+        addFormRow(form, label("Username", Font.BOLD, 13, SOFT), row, 8);
+        addFormRow(form, userField, row, 2);
+        addFormRow(form, label("Password", Font.BOLD, 13, SOFT), row, 8);
+        addFormRow(form, passField, row, 2);
+        addFormRow(form, extra1Label, row, 8);
+        addFormRow(form, extra1Field, row, 2);
+        addFormRow(form, extra2Label, row, 8);
+        addFormRow(form, extra2Field, row, 2);
+        addFormRow(form, error, row, 8);
 
         roleCombo.addActionListener(e -> {
             boolean isStudent = roleCombo.getSelectedItem().equals("Student");
@@ -570,6 +594,17 @@ public class QuizApp extends JFrame {
             form.revalidate();
             form.repaint();
         });
+
+        // Scrolls if the window is small, instead of squeezing the boxes
+        JPanel formWrap = new JPanel(new BorderLayout());
+        formWrap.setOpaque(false);
+        formWrap.add(form, BorderLayout.NORTH);
+        JScrollPane scroll = new JScrollPane(formWrap);
+        scroll.setBorder(null);
+        scroll.setOpaque(false);
+        scroll.getViewport().setOpaque(false);
+        scroll.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+        scroll.getVerticalScrollBar().setUnitIncrement(16);
 
         RoundButton registerBtn = new RoundButton("Register Account", MINT);
         RoundButton backBtn = new RoundButton("Back to Login", LEMON);
@@ -622,12 +657,13 @@ public class QuizApp extends JFrame {
         backBtn.addActionListener(e -> showLogin());
 
         card.add(header, BorderLayout.NORTH);
-        card.add(form, BorderLayout.CENTER);
+        card.add(scroll, BorderLayout.CENTER);
         card.add(buttons, BorderLayout.SOUTH);
         bg.add(card);
         setScreen(bg);
     }
 
+    // Second screen: username + password for the chosen role
     private void showLogin(String chosenRole) {
         BgPanel bg = new BgPanel();
         bg.setLayout(new GridBagLayout());
@@ -637,6 +673,7 @@ public class QuizApp extends JFrame {
         card.setLayout(new BorderLayout(0, 10));
         card.setPreferredSize(new Dimension(460, 640));
 
+        // Header (logo + title) - uses its own layout so the logo is never clipped
         JPanel header = new JPanel();
         header.setOpaque(false);
         header.setLayout(new BoxLayout(header, BoxLayout.Y_AXIS));
@@ -652,6 +689,7 @@ public class QuizApp extends JFrame {
         header.add(Box.createVerticalStrut(2));
         header.add(sub);
 
+        // Form
         JTextField user = field();
         JPasswordField pass = new JPasswordField();
         styleField(pass);
@@ -665,6 +703,7 @@ public class QuizApp extends JFrame {
         form.add(pass);
         form.add(error);
 
+        // Buttons
         RoundButton login = new RoundButton("Login", PINK);
         RoundButton exit = new RoundButton("Back", LEMON);
         JPanel buttons = new JPanel(new GridLayout(0, 1, 0, 8));
@@ -676,11 +715,13 @@ public class QuizApp extends JFrame {
             String u = user.getText().trim();
             String p = new String(pass.getPassword()).trim();
 
+            // 1. Check that both fields are filled in
             if (u.isEmpty() || p.isEmpty()) {
                 error.setText("Please enter your username and password.");
                 return;
             }
 
+            // 2. Validate the credentials
             User found = null;
             for (User candidate : users) {
                 if (candidate.login(u, p)) {
@@ -701,12 +742,14 @@ public class QuizApp extends JFrame {
                 return;
             }
 
+            // The account must match the role chosen on the first screen
             if (!found.getRole().equals(chosenRole)) {
                 error.setText("This is not a " + chosenRole + " account.");
                 pass.setText("");
                 return;
             }
 
+            // 3. Identify the role, 4. show the welcome screen, then the main menu
             loginAttempts = 0;
             final User loggedIn = found;
             if (loggedIn instanceof Student) {
@@ -728,6 +771,7 @@ public class QuizApp extends JFrame {
         SwingUtilities.invokeLater(user::requestFocusInWindow);
     }
 
+    // Shown after a successful login: tells the user which role was identified
     private void showWelcome(User u, Runnable openMenu) {
         BgPanel bg = new BgPanel();
         bg.setLayout(new GridBagLayout());
@@ -782,15 +826,19 @@ public class QuizApp extends JFrame {
         getRootPane().setDefaultButton(go);
     }
 
+    // ---------- Profile pictures ----------
     private static String initialOf(User u) {
         String n = u.getName();
         String first = n.contains(",") ? n.split(",")[1].trim() : n.replace("Ms. ", "").replace("Mr. ", "");
         return first.isEmpty() ? "?" : first.substring(0, 1).toUpperCase();
     }
 
+    // The 8 pictures students/instructors can choose from.
+    // Put your images in a folder named "avatars" next to the program, named
+    // avatar1.png ... avatar8.png (.jpg also works). Missing ones are simply not shown.
     static final int PRESET_COUNT = 8;
     private final Map<Integer, BufferedImage> presets = new HashMap<>();
-    private final Map<String, Integer> picks = new HashMap<>();
+    private final Map<String, Integer> picks = new HashMap<>();   // userId -> chosen avatar (0-5) or -1
 
     private int pickOf(User u) {
         if (!picks.containsKey(u.getUserId())) {
@@ -813,6 +861,7 @@ public class QuizApp extends JFrame {
         return idx < 0 ? null : presetImage(idx);
     }
 
+    // Folders where the "avatars" folder may be: the working folder, or next to the program files
     private static List<File> avatarDirs() {
         List<File> dirs = new ArrayList<>();
         dirs.add(new File("avatars"));
@@ -824,18 +873,21 @@ public class QuizApp extends JFrame {
                 dirs.add(new File(base.getParentFile(), "avatars"));
             }
         } catch (Exception ex) {
+            // ignore: the working folder is still checked
         }
         return dirs;
     }
 
+    // Returns the photo for avatar number i, or null when that photo file does not exist
     private BufferedImage presetImage(int i) {
         if (presets.containsKey(i)) {
             return presets.get(i);
         }
         BufferedImage img = null;
-        search: for (File dir : avatarDirs()) {
-            for (String name : new String[] { "avatar" + (i + 1), "avatar" + (i + 1) + "_png" }) {
-                for (String ext : new String[] { ".png", ".jpg", ".jpeg" }) {
+        search:
+        for (File dir : avatarDirs()) {
+            for (String name : new String[]{"avatar" + (i + 1), "avatar" + (i + 1) + "_png"}) {
+                for (String ext : new String[]{".png", ".jpg", ".jpeg"}) {
                     File f = new File(dir, name + ext);
                     if (f.exists()) {
                         try {
@@ -845,6 +897,7 @@ public class QuizApp extends JFrame {
                                 break search;
                             }
                         } catch (Exception ex) {
+                            // try the next file
                         }
                     }
                 }
@@ -854,6 +907,7 @@ public class QuizApp extends JFrame {
         return img;
     }
 
+    // Round avatar: the user's picture, or a pastel circle with their initial
     private class AvatarView extends JComponent {
         private final User user;
         private final int d;
@@ -894,7 +948,7 @@ public class QuizApp extends JFrame {
     private static BufferedImage squareScale(BufferedImage src, int px) {
         int side = Math.min(src.getWidth(), src.getHeight());
         int x = (src.getWidth() - side) / 2;
-        int y = (int) ((src.getHeight() - side) * 0.15);
+        int y = (int) ((src.getHeight() - side) * 0.15);   // keep the face: crop mostly from the top
         BufferedImage out = new BufferedImage(px, px, BufferedImage.TYPE_INT_ARGB);
         Graphics2D g = out.createGraphics();
         g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
@@ -910,6 +964,7 @@ public class QuizApp extends JFrame {
             dir.mkdirs();
             java.nio.file.Files.write(new File(dir, u.getUserId() + ".txt").toPath(), String.valueOf(idx).getBytes());
         } catch (Exception ex) {
+            // the choice still works for this session
         }
         if (sideAvatar != null) {
             sideAvatar.repaint();
@@ -926,6 +981,7 @@ public class QuizApp extends JFrame {
         setContent(profilePage(u));
     }
 
+    // One clickable avatar in the "Choose your avatar" grid
     private class AvatarTile extends JComponent {
         private final User user;
         private final int idx;
@@ -994,6 +1050,7 @@ public class QuizApp extends JFrame {
         return page("My Profile", "Your account details", card);
     }
 
+    // ---------- Shell (sidebar + content) shared by both roles ----------
     private void shell(User u, String subtitle, Map<String, Runnable> nav, Runnable first) {
         BgPanel root = new BgPanel();
         root.setLayout(new BorderLayout(18, 0));
@@ -1059,6 +1116,9 @@ public class QuizApp extends JFrame {
         first.run();
     }
 
+    // =====================================================================
+    //                               STUDENT
+    // =====================================================================
     private void studentHome(Student s) {
         Map<String, Runnable> nav = new LinkedHashMap<>();
         nav.put("Home", () -> setContent(studentWelcome(s)));
@@ -1115,8 +1175,8 @@ public class QuizApp extends JFrame {
 
         JPanel chips = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
         chips.setOpaque(false);
-        String[] levels = { "All", "Basic", "Average", "Advanced" };
-        Color[] colors = { LAV, MINT, PEACH, PINK };
+        String[] levels = {"All", "Basic", "Average", "Advanced"};
+        Color[] colors = {LAV, MINT, PEACH, PINK};
         for (int i = 0; i < levels.length; i++) {
             String level = levels[i];
             RoundButton b = new RoundButton(level, colors[i]);
@@ -1167,13 +1227,13 @@ public class QuizApp extends JFrame {
             cards.add(c);
         }
         if (cards.isEmpty()) {
-            cards.add(lines(LEMON,
-                    label(level.equals("All") ? "No quizzes yet. Your instructor has not uploaded any quiz."
-                            : "No quizzes available for this level yet.", Font.PLAIN, 15)));
+            cards.add(lines(LEMON, label(level.equals("All") ? "No quizzes yet. Your instructor has not uploaded any quiz."
+                    : "No quizzes available for this level yet.", Font.PLAIN, 15)));
         }
         return stack(cards.toArray(new JComponent[0]));
     }
 
+    // One quiz run: shows the questions one by one with a countdown
     private class QuizSession {
         private final Student student;
         private final Quiz quiz;
@@ -1191,7 +1251,7 @@ public class QuizApp extends JFrame {
         private final RoundButton[] opts = new RoundButton[4];
         private final JLabel feedback = label(" ", Font.BOLD, 15);
         private final RoundButton next = new RoundButton("Next", PINK);
-        private final Color[] optColors = { PINK, PEACH, AQUA, LAV };
+        private final Color[] optColors = {PINK, PEACH, AQUA, LAV};
 
         QuizSession(Student student, Quiz quiz) {
             this.student = student;
@@ -1441,11 +1501,11 @@ public class QuizApp extends JFrame {
         }
         List<Object[]> rows = new ArrayList<>();
         for (Result r : s.getAttemptHistory()) {
-            rows.add(new Object[] { r.getDateTaken(), r.getTopic(), r.getDifficulty(), "#" + r.getAttemptNumber(),
-                    r.getScore() + "/" + r.getTotalItems(), String.format("%.0f%%", r.getPercentage()) });
+            rows.add(new Object[]{r.getDateTaken(), r.getTopic(), r.getDifficulty(), "#" + r.getAttemptNumber(),
+                    r.getScore() + "/" + r.getTotalItems(), String.format("%.0f%%", r.getPercentage())});
         }
         return page("Attempt History", "Every quiz you have taken",
-                tableOf(new String[] { "Date", "Topic", "Difficulty", "Attempt", "Score", "Percent" }, rows));
+                tableOf(new String[]{"Date", "Topic", "Difficulty", "Attempt", "Score", "Percent"}, rows));
     }
 
     private JComponent studyPage(Student s) {
@@ -1453,7 +1513,7 @@ public class QuizApp extends JFrame {
             return page("Study Tips", null,
                     lines(LEMON, label("Take a quiz first so we can give you suggestions.", Font.PLAIN, 15)));
         }
-
+        // Use the latest attempt of each quiz
         LinkedHashSet<Integer> seen = new LinkedHashSet<>();
         ArrayList<JComponent> items = new ArrayList<>();
         ArrayList<Result> h = s.getAttemptHistory();
@@ -1477,6 +1537,8 @@ public class QuizApp extends JFrame {
         return page("Study Tips", "Topics to practice", stack(items.toArray(new JComponent[0])));
     }
 
+    // ---------- Badge collection ----------
+    // Badge collection (shown inside the Profile page)
     private JComponent badgesBody(Student s) {
         int have = badgeCount(s);
         int all = quizzes.size();
@@ -1490,8 +1552,7 @@ public class QuizApp extends JFrame {
         bar.setPreferredSize(new Dimension(200, 16));
         Card summary = lines(LAV, count,
                 label(have == all && all > 0 ? "You collected them all! Amazing!"
-                        : "Get a perfect score on a quiz to earn its badge.", Font.PLAIN, 14),
-                bar);
+                        : "Get a perfect score on a quiz to earn its badge.", Font.PLAIN, 14), bar);
 
         JPanel grid = new JPanel(new GridLayout(0, 3, 14, 14));
         grid.setOpaque(false);
@@ -1502,8 +1563,7 @@ public class QuizApp extends JFrame {
             c.setLayout(new BorderLayout(0, 6));
             c.add(new BadgeIcon(earned, badgeColor(q.getQuizId()), 92), BorderLayout.CENTER);
 
-            JLabel topic = new JLabel(
-                    "<html><div style='text-align:center;width:150px'>" + q.getTopic() + "</div></html>");
+            JLabel topic = new JLabel("<html><div style='text-align:center;width:150px'>" + q.getTopic() + "</div></html>");
             topic.setFont(font(Font.BOLD, 14));
             topic.setForeground(INK);
             topic.setHorizontalAlignment(SwingConstants.CENTER);
@@ -1517,6 +1577,7 @@ public class QuizApp extends JFrame {
             c.add(tx, BorderLayout.SOUTH);
             grid.add(c);
         }
+        // pad the last row so cards keep the same width
         while (grid.getComponentCount() % 3 != 0) {
             JPanel filler = new JPanel();
             filler.setOpaque(false);
@@ -1525,6 +1586,9 @@ public class QuizApp extends JFrame {
         return stack(summary, grid);
     }
 
+    // =====================================================================
+    //                              INSTRUCTOR
+    // =====================================================================
     private void instructorHome(Instructor ins) {
         Map<String, Runnable> nav = new LinkedHashMap<>();
         nav.put("Student Scores", () -> setContent(scoresPage(ins)));
@@ -1541,17 +1605,17 @@ public class QuizApp extends JFrame {
             boolean any = false;
             for (Result r : data.getResults()) {
                 if (r.getStudentId().equals(st.getStudentId())) {
-                    rows.add(new Object[] { st.getName(), r.getTopic(), r.getDifficulty(), "#" + r.getAttemptNumber(),
-                            r.getScore() + "/" + r.getTotalItems(), String.format("%.0f%%", r.getPercentage()) });
+                    rows.add(new Object[]{st.getName(), r.getTopic(), r.getDifficulty(), "#" + r.getAttemptNumber(),
+                            r.getScore() + "/" + r.getTotalItems(), String.format("%.0f%%", r.getPercentage())});
                     any = true;
                 }
             }
             if (!any) {
-                rows.add(new Object[] { st.getName(), "No attempts yet", "", "", "", "" });
+                rows.add(new Object[]{st.getName(), "No attempts yet", "", "", "", ""});
             }
         }
         return page("Student Scores", "Every attempt by your students",
-                tableOf(new String[] { "Student", "Topic", "Difficulty", "Attempt", "Score", "Percent" }, rows));
+                tableOf(new String[]{"Student", "Topic", "Difficulty", "Attempt", "Score", "Percent"}, rows));
     }
 
     private double[] averageFor(Quiz q) {
@@ -1563,7 +1627,7 @@ public class QuizApp extends JFrame {
                 count++;
             }
         }
-        return new double[] { count == 0 ? 0 : total / count, count, total };
+        return new double[]{count == 0 ? 0 : total / count, count, total};
     }
 
     private JComponent performancePage() {
@@ -1610,6 +1674,7 @@ public class QuizApp extends JFrame {
         return page("Common Difficulties", "Topics with an average below 60%", stack(items.toArray(new JComponent[0])));
     }
 
+    // Next free quiz id (also skips ids already used by saved results, so old scores never mix in)
     private int nextQuizId() {
         int max = 0;
         for (Quiz q : quizzes) {
@@ -1625,14 +1690,15 @@ public class QuizApp extends JFrame {
         return t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
     }
 
+    // Problem set + answer key for one quiz (shown right after saving, and from "Problem Sets")
     private JComponent problemSetPage(Instructor ins, Quiz quiz) {
         int n = quiz.getTotalQuestions();
         ArrayList<JComponent> items = new ArrayList<>();
 
+        // Compact answer key, e.g. 1-B  2-A  3-D
         StringBuilder key = new StringBuilder();
         for (int i = 0; i < n; i++) {
-            key.append(i + 1).append("-").append((char) ('A' + quiz.getQuestion(i).getCorrectAnswer() - 1))
-                    .append("     ");
+            key.append(i + 1).append("-").append((char) ('A' + quiz.getQuestion(i).getCorrectAnswer() - 1)).append("     ");
         }
         items.add(lines(LAV,
                 label(quiz.getTopic(), Font.BOLD, 22),
@@ -1684,6 +1750,7 @@ public class QuizApp extends JFrame {
         return page("Problem Set", "Questions with the answer key", stack(items.toArray(new JComponent[0])));
     }
 
+    // Problem sets = only the quizzes the instructor created
     private JComponent problemSetsPage(Instructor ins) {
         ArrayList<JComponent> items = new ArrayList<>();
         for (Quiz q : createdQuizzes) {
@@ -1719,6 +1786,7 @@ public class QuizApp extends JFrame {
                 stack(items.toArray(new JComponent[0])));
     }
 
+    // One question form in the "Create a Quiz" page
     private static class QForm {
         final JTextField text = field();
         final JTextField[] choices = new JTextField[4];
@@ -1750,7 +1818,7 @@ public class QuizApp extends JFrame {
 
     private JComponent createQuizPage(Instructor ins) {
         JTextField topic = field();
-        JComboBox<String> diff = new JComboBox<>(new String[] { "Basic", "Average", "Advanced" });
+        JComboBox<String> diff = new JComboBox<>(new String[]{"Basic", "Average", "Advanced"});
         JSpinner time = new JSpinner(new SpinnerNumberModel(60, 10, 3600, 10));
         JSpinner num = new JSpinner(new SpinnerNumberModel(3, 1, 10, 1));
         JPanel qHolder = new JPanel(new BorderLayout());

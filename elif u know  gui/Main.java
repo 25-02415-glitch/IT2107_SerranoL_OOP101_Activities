@@ -25,10 +25,10 @@ public class Main {
         Instructor teacher = null;
 
         for (User u : users) {
-            if (u instanceof Student) {
-                students.add((Student) u);
-            } else if (u instanceof Instructor) {
-                teacher = (Instructor) u;
+            if (u instanceof Student student) {
+                students.add(student);
+            } else if (u instanceof Instructor instructor) {
+                teacher = instructor;
             }
         }
 
