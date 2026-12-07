@@ -121,8 +121,7 @@ To try it: choose **I am a Student**, log in as `cueto`, open **Take a Quiz**, a
  
 ---
  
-# SYSTEM DESIGN
- 
+
 UML class diagram
  
 ## 7. UML class diagram
