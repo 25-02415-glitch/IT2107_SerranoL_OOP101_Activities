@@ -15,4 +15,3 @@ Java projects for OOP 101.
 - Kaialien
 - ella465
 
-- **elif u know gui**: Elif U Know, a Java Python-quiz system with a GUI. See the [project README](elif%20u%20know%20gui/README.md).
