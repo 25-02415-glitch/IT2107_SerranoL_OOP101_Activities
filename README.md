@@ -127,19 +127,14 @@ UML class diagram
  
 ## 7. UML class diagram
  
-
- 
 Student and Instructor inherit from User. DataSave saves and loads the results and the accounts. A Quiz contains many Questions, and a Result refers to a Student and a Quiz by their IDs. QuizApp is the Swing window that uses these classes, and Main starts it.
  
-The planned design from the project proposal is in `docs/uml-elif-u-know.png`. Some names changed while the code was written.
  
 ![UML class diagram from the proposal](docs/uml-elif-u-know.png)
  
 ---
  
-# PROJECT NOTES
- 
-Output example, limitations, and team information
+
  
 ## 8. Sample program output
  
